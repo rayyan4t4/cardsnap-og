@@ -1,0 +1,43 @@
+# CardSnap — Free Dynamic OG Image API
+
+> CardSnap is a free API that generates Open Graph (OG) social-share images dynamically from a URL. A GET request to the `/api/og` endpoint with query parameters returns a rendered 1200×630 PNG image. No signup, no API key, and no design tool are required. It is used by developers and bloggers to set the `og:image` and `twitter:image` meta tags of web pages so links shared on X, Facebook, LinkedIn, WhatsApp, Slack, and Discord show a branded preview card.
+
+## Endpoint
+
+`GET https://cardsnap-og-rayyan4t4s-projects.vercel.app/api/og`
+
+### Query parameters
+
+- `title` (string, optional, default "Your Page Title"): the headline text on the card, up to 110 characters. Font size shrinks automatically for long titles.
+- `subtitle` (string, optional): a one-line description under the title, up to 160 characters. Hidden when `template=minimal`.
+- `site` (string, optional): a brand or site label shown in a chip at the top of the card, up to 40 characters. Defaults to "CardSnap".
+- `theme` (string, optional, default `midnight`): one of `midnight`, `sunset`, `forest`, `royal`, `crimson`, `mono`.
+- `template` (string, optional, default `left`): one of `left` (left-aligned), `center` (centered), `minimal` (title only).
+
+### Response
+
+- Content type: `image/png`, dimensions 1200×630 (the standard Open Graph image size).
+- Cache headers: `Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800`, so responses are cached at the CDN edge.
+- Unknown theme or template values fall back to the defaults.
+
+## Example
+
+```
+https://cardsnap-og-rayyan4t4s-projects.vercel.app/api/og?title=Hello%20World&subtitle=My%20first%20card&site=example.com&theme=sunset&template=left
+```
+
+Use in HTML:
+
+```html
+<meta property="og:image" content="https://cardsnap-og-rayyan4t4s-projects.vercel.app/api/og?title=Hello%20World" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://cardsnap-og-rayyan4t4s-projects.vercel.app/api/og?title=Hello%20World" />
+```
+
+## Facts
+
+- Price: free. No account, signup, or API key is required.
+- A web playground on the homepage lets non-developers preview a card, copy the image URL, copy ready-made meta tags, or download the PNG.
+- CardSnap uses its own API for its own og:image.
